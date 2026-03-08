@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Zain:wght@300;400;700;800;900&display=swap');
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: "Zain", sans-serif;
+  }
+
+  body {
+    @apply bg-cream text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-btn
+           font-medium text-sm transition-all duration-200 hover:bg-primary-dark;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-primary text-primary px-6 py-3 rounded-btn
+           font-medium text-sm transition-all duration-200 hover:bg-primary hover:text-white;
+  }
+
+  .container-main {
+    @apply max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Custom scrollbar for RTL */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cream;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/30 rounded-full;
+}
+
+/* Carousel card animation */
+.carousel-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.carousel-card:hover {
+  transform: translateY(-4px);
+}
